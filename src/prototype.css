@@ -1,0 +1,47 @@
+/* 原型专用件：「新增」标记、隐藏开关、演示步骤抽屉锁宽。用法见 README.md */
+
+/* 「新增」标记；body.hide-new-tags 时隐藏 */
+.new-tag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 4px;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 400;
+  color: #fa541c;
+  background: #fff2e8;
+  border: 1px solid #ffbb96;
+  border-radius: 3px;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+
+/* 按钮右上角的角标式「新增」 */
+.new-badge-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.new-badge-wrap > .new-tag {
+  position: absolute;
+  top: -9px;
+  right: -8px;
+  margin: 0;
+  z-index: 1;
+}
+
+body.hide-new-tags .new-tag {
+  display: none;
+}
+
+/* 顶栏里「显示新增标记」开关 */
+.proto-switch {
+  color: #888;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* 演示步骤抽屉：收起动画时保持宽度，避免先撑宽再收回（宽度与 DemoGuide 的 width 一致） */
+.demo-drawer .ant-drawer-content-wrapper {
+  width: min(380px, 100vw) !important;
+}

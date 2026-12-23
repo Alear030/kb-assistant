@@ -1,0 +1,9 @@
+# engine (keep this file ASCII: pip on Windows reads it with the system code page)
+openai==2.24.0
+pyyaml==6.0.3
+python-dotenv==1.2.1
+starlette==1.3.0
+uvicorn==0.47.0
+mcp==1.27.2
+# web backend and tests
+httpx>=0.27

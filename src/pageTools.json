@@ -1,0 +1,131 @@
+[
+  {
+    "name": "alear030_page_observe",
+    "description": "识别当前 页面、可见文本、选区、可见控件和编号。编号仅用于本次页面状态。",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "alear030_page_move",
+    "description": "移动可见指针并悬停。不点击、不跳转。指控件传 target 编号，指文字传原句 text 和可选 sid，或使用 link。只指不点时用此工具。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string"
+        },
+        "text": {"type":"string"},
+        "sid": {"type":"string"},
+        "start": {"type":"integer","minimum":0},
+        "end": {"type":"integer","minimum":1},
+        "link": {
+          "type": "string"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "alear030_page_click",
+    "description": "点击当前页面中可见的阅读或导航控件。请填写观察结果给出的编号。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "target"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "alear030_page_scroll",
+    "description": "在指定区域滚动。delta 是像素数，正值向下，负值向上。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "area": {
+          "type": "string",
+          "enum": [
+            "reader",
+            "chat",
+            "library"
+          ]
+        },
+        "delta": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "area",
+        "delta"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "alear030_goto",
+    "description": "跳到 对话、资料库或指定资料。用 link 打开出处，或给 doc 和 source_version，可加 sid 定位章节。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "page": {
+          "type": "string",
+          "enum": [
+            "chat",
+            "library",
+            "reader"
+          ]
+        },
+        "link": {
+          "type": "string"
+        },
+        "doc": {
+          "type": "string"
+        },
+        "source_version": {
+          "type": "string"
+        },
+        "sid": {
+          "type": "string"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "alear030_page_highlight",
+    "description": "在已打开的文档中高亮。推荐把要高亮的原文直接传给 text，可附章节 sid。也可用精确 link，或已经核实的 sid 和 [start,end) 区间。避免自行数字符。核对回执的实际文字。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "link": {
+          "type": "string"
+        },
+        "sid": {
+          "type": "string"
+        },
+        "text": {"type":"string"},
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  }
+]
